@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CYBERCORE | 极客地带</title>
+    <title>Geek Zone | Premium Keycaps</title>
     <style>
-        /* 黑红极客风格核心变量 */
+        /* Core variables for Black & Red Geek Style */
         :root {
             --bg-dark: #0a0a0a;
             --bg-card: #141414;
@@ -26,7 +26,7 @@
         }
 
         body {
-            /* 新增：赛博朋克暗黑背景图 + 黑色渐变遮罩，确保文字可读 */
+            /* Cyberpunk dark background + overlay for readability */
             background-image: 
                 linear-gradient(to bottom, rgba(10, 10, 10, 0.75), rgba(10, 10, 10, 0.95)),
                 url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1920&auto=format&fit=crop');
@@ -41,10 +41,10 @@
             flex-direction: column;
         }
 
-        /* 顶部导航 */
+        /* Header */
         header {
-            background-color: rgba(0, 0, 0, 0.85); /* 导航栏半透明 */
-            backdrop-filter: blur(10px); /* 毛玻璃效果 */
+            background-color: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
             border-bottom: 2px solid var(--accent-red);
             padding: 0 20px;
             position: sticky;
@@ -53,23 +53,25 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            height: 64px;
+            height: 72px; /* Slightly taller for the bigger logo */
             box-shadow: 0 4px 20px rgba(229, 9, 20, 0.15);
         }
 
+        /* New Artistic Geek Zone Logo */
         .logo {
             font-family: var(--font-mono);
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--text-main);
+            font-size: 2.2rem;
+            font-weight: 900;
+            font-style: italic;
             letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #ffffff, var(--accent-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(229, 9, 20, 0.4);
             display: flex;
             align-items: center;
-            gap: 8px;
-        }
-
-        .logo span {
-            color: var(--accent-red);
+            cursor: default;
         }
 
         .nav-actions {
@@ -109,7 +111,7 @@
             box-shadow: 0 0 15px rgba(229, 9, 20, 0.5);
         }
 
-        /* 主容器 */
+        /* Main Container */
         main {
             flex: 1;
             max-width: 1200px;
@@ -118,7 +120,7 @@
             width: 100%;
         }
 
-        /* 商品网格 */
+        /* Product Grid */
         .product-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -127,7 +129,7 @@
         }
 
         .product-card {
-            background-color: rgba(20, 20, 20, 0.9); /* 卡片稍微透明，透出一点背景 */
+            background-color: rgba(20, 20, 20, 0.9);
             backdrop-filter: blur(5px);
             border: 1px solid var(--border-color);
             border-radius: 8px;
@@ -166,7 +168,7 @@
             font-family: var(--font-mono);
             white-space: nowrap;
             overflow: hidden;
-            text-overflow: ellipsis; /* 长名字省略 */
+            text-overflow: ellipsis;
         }
 
         .product-price {
@@ -178,7 +180,7 @@
         }
 
         .product-price::before {
-            content: '¥';
+            content: '$';
             font-size: 0.9rem;
             margin-right: 2px;
         }
@@ -189,7 +191,7 @@
             width: 100%;
         }
 
-        /* 商品详情弹窗 */
+        /* Product Detail Modal */
         .detail-grid {
             display: flex;
             gap: 20px;
@@ -216,7 +218,7 @@
             width: 100%;
         }
 
-        /* 购物车面板 */
+        /* Cart Sidebar */
         .cart-sidebar {
             position: fixed;
             top: 0;
@@ -276,7 +278,7 @@
             font-family: var(--font-mono);
         }
 
-        /* 加减按钮 */
+        /* Quantity Controls */
         .qty-controls {
             display: flex;
             align-items: center;
@@ -316,7 +318,7 @@
             color: var(--accent-red);
         }
 
-        /* 模态框 (通用) */
+        /* Modals */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -390,7 +392,7 @@
             border-color: var(--accent-red);
         }
 
-        /* 提示信息 */
+        /* Toast Notifications */
         .toast {
             position: fixed;
             bottom: 30px;
@@ -411,10 +413,10 @@
             opacity: 1;
         }
 
-        /* 响应式 */
+        /* Responsive */
         @media (max-width: 768px) {
-            header { padding: 0 15px; height: 56px; }
-            .logo { font-size: 1.2rem; }
+            header { padding: 0 15px; height: 64px; }
+            .logo { font-size: 1.6rem; }
             .nav-actions .btn span { display: none; }
             main { padding: 15px; }
             .product-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -429,30 +431,28 @@
 </head>
 <body>
 
-    <!-- 顶部导航 -->
+    <!-- Header -->
     <header>
-        <div class="logo">
-            <span>CYBER</span>CORE
-        </div>
+        <div class="logo">Geek Zone</div>
         <div class="nav-actions">
             <button class="btn" id="admin-upload-btn" style="display:none;" onclick="openUploadModal()">
-                ➕ <span>上传商品(管理员)</span>
+                ➕ <span>Upload</span>
             </button>
             <button class="btn" onclick="adminLogin()" style="opacity:0.3; padding: 8px;">🔑</button>
             <button class="btn btn-primary" onclick="toggleCart()">
-                🛒 <span>购物车</span> (<span id="cart-count">0</span>)
+                🛒 <span>Cart</span> (<span id="cart-count">0</span>)
             </button>
         </div>
     </header>
 
-    <!-- 主容器 -->
+    <!-- Main Container -->
     <main>
         <div class="product-grid" id="product-grid">
-            <!-- 商品卡片 -->
+            <!-- Product cards rendered by JS -->
         </div>
     </main>
 
-    <!-- 商品详情模态框 -->
+    <!-- Product Detail Modal -->
     <div class="modal-overlay" id="detail-modal">
         <div class="modal-content large">
             <button class="close-modal" onclick="closeModal('detail-modal')">✖</button>
@@ -462,128 +462,132 @@
                 <div class="detail-info">
                     <p style="color: var(--text-muted); margin-bottom: 15px; flex: 1;" id="detail-desc"></p>
                     <div style="font-family: var(--font-mono); margin-bottom: 15px; font-size: 0.9rem;">
-                        库存: <span id="detail-stock" style="color: var(--accent-red);"></span> 件
+                        Stock: <span id="detail-stock" style="color: var(--accent-red);"></span> pcs
                     </div>
                     <div style="font-family: var(--font-mono); margin-bottom: 15px; font-size: 0.9rem;">
-                        重量: <span id="detail-weight"></span> kg (影响运费)
+                        Weight: <span id="detail-weight"></span> kg (affects shipping)
                     </div>
                     <select class="spec-selector" id="detail-spec">
-                        <option value="经典黑红">经典黑红</option>
-                        <option value="极客白噪">极客白噪</option>
-                        <option value="荧光幻彩">荧光幻彩 (+¥20)</option>
+                        <option value="Classic Black/Red">Classic Black/Red</option>
+                        <option value="Geek White Noise">Geek White Noise</option>
+                        <option value="RGB Glow">RGB Glow (+$3)</option>
                     </select>
                     <div class="product-price" id="detail-price"></div>
-                    <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="addToCartFromDetail()">加入购物车</button>
+                    <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="addToCartFromDetail()">Add to Cart</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- 购物车侧边栏 -->
+    <!-- Cart Sidebar -->
     <div class="cart-sidebar" id="cart-sidebar">
         <div class="cart-header">
-            <h2>// 购物车</h2>
+            <h2>// Cart</h2>
             <button class="btn" onclick="toggleCart()">✖</button>
         </div>
         <div class="cart-items" id="cart-items"></div>
         <div class="cart-footer">
             <div class="cart-total">
-                <div style="font-size:0.9rem; color:var(--text-muted);">运费: <span id="cart-shipping">¥0.00</span></div>
-                <div>总计: <span id="cart-total-price">¥0</span></div>
+                <div style="font-size:0.9rem; color:var(--text-muted);">Shipping: <span id="cart-shipping">$0.00</span></div>
+                <div>Total: <span id="cart-total-price">$0</span></div>
             </div>
-            <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="checkout()">去结算</button>
+            <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="checkout()">Checkout</button>
         </div>
     </div>
 
-    <!-- 上传商品模态框 -->
+    <!-- Upload Product Modal -->
     <div class="modal-overlay" id="upload-modal">
         <div class="modal-content">
             <button class="close-modal" onclick="closeModal('upload-modal')">✖</button>
-            <h2 style="font-family: var(--font-mono); margin-bottom: 20px; color: var(--accent-red);">新增商品</h2>
+            <h2 style="font-family: var(--font-mono); margin-bottom: 20px; color: var(--accent-red);">Add New Product</h2>
             <form id="upload-form">
                 <div class="form-group">
-                    <label>商品名称</label>
-                    <input type="text" id="p-name" required placeholder="例如：RGB 机械键盘">
+                    <label>Product Name</label>
+                    <input type="text" id="p-name" required placeholder="e.g., RGB Mechanical Keycaps">
                 </div>
                 <div class="form-group">
-                    <label>价格 (¥) - 必须大于0</label>
-                    <input type="number" id="p-price" required min="0.01" step="0.01" placeholder="例如：299">
+                    <label>Price ($) - Must be > 0</label>
+                    <input type="number" id="p-price" required min="0.01" step="0.01" placeholder="e.g., 49.99">
                 </div>
                 <div class="form-group">
-                    <label>重量 (kg) - 用于算运费</label>
-                    <input type="number" id="p-weight" required min="0.1" step="0.1" value="0.5" placeholder="例如：0.5">
+                    <label>Weight (kg) - For shipping</label>
+                    <input type="number" id="p-weight" required min="0.1" step="0.1" value="0.5" placeholder="e.g., 0.5">
                 </div>
                 <div class="form-group">
-                    <label>初始库存 (件)</label>
+                    <label>Initial Stock (pcs)</label>
                     <input type="number" id="p-stock" required min="1" value="10">
                 </div>
                 <div class="form-group">
-                    <label>商品图片 (上传本地文件)</label>
+                    <label>Product Image (Upload Local File)</label>
                     <input type="file" id="p-image-file" accept="image/*">
                 </div>
                 <div class="form-group">
-                    <label>商品描述</label>
-                    <textarea id="p-desc" rows="3" placeholder="商品简介..."></textarea>
+                    <label>Description</label>
+                    <textarea id="p-desc" rows="3" placeholder="Product details..."></textarea>
                 </div>
-                <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">上架商品</button>
+                <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">List Product</button>
             </form>
         </div>
     </div>
 
-    <!-- 结算/支付模态框 -->
+    <!-- Checkout / Payment Modal -->
     <div class="modal-overlay" id="pay-modal">
         <div class="modal-content" style="text-align: center;">
             <button class="close-modal" onclick="closeModal('pay-modal')">✖</button>
-            <h2 style="font-family: var(--font-mono); color: var(--accent-red);">扫码支付</h2>
-            <p style="color: var(--text-muted); font-size: 0.9rem; margin: 10px 0;">模拟支付环境，不可真实付款</p>
+            <h2 style="font-family: var(--font-mono); color: var(--accent-red);">Scan to Pay</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin: 10px 0;">Simulated payment environment. Do not pay.</p>
             <div style="width: 200px; height: 200px; background: #fff; margin: 20px auto; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
                 <div style="font-family: var(--font-mono); color: #000; font-weight: bold; font-size: 1.2rem; border: 4px dashed #000; padding: 20px;">FAKE<br>QR</div>
             </div>
-            <h3 style="color: var(--accent-red); font-family: var(--font-mono);" id="pay-amount">¥0.00</h3>
-            <button class="btn btn-primary" style="width:100%; justify-content:center; margin-top: 20px;" onclick="completePayment()">我已完成支付 (模拟)</button>
+            <h3 style="color: var(--accent-red); font-family: var(--font-mono);" id="pay-amount">$0.00</h3>
+            <button class="btn btn-primary" style="width:100%; justify-content:center; margin-top: 20px;" onclick="completePayment()">I have paid (Simulate)</button>
         </div>
     </div>
 
-    <div class="toast" id="toast">提示信息</div>
+    <div class="toast" id="toast">Notification</div>
 
     <script>
-        // --- 1. 初始化数据与状态 ---
+        // --- 1. Initialization ---
         const PLACEHOLDER_IMG = "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Crect width='100%25' height='100%25' fill='%23141414'/%3E%3Ctext x='50%25' y='50%25' fill='%23e50914' font-family='monospace' font-size='30' text-anchor='middle' dominant-baseline='middle'%3ENO IMAGE%3C/text%3E%3C/svg%3E";
 
-        // 扩充至 8 款键盘帽商品，使用 Unsplash 高质量图片
+        // 12 Keycap Products
         const defaultProducts = [
-            { id: 1, name: "赛博朋克 机械键盘帽套装", price: 129.00, image: "https://images.unsplash.com/photo-1595225476474-87563907a212?q=80&w=800&auto=format&fit=crop", desc: "全PBT热升华材质，红黑撞色，OEM高度。适配主流十字轴体。", stock: 50, weight: 0.2 },
-            { id: 2, name: "赤红之瞳 透光键帽", price: 89.00, image: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?q=80&w=800&auto=format&fit=crop", desc: "PC透明材质，侧刻字透，极致RGB灯效放大器。", stock: 30, weight: 0.15 },
-            { id: 3, name: "黑核 金属定制键帽", price: 199.00, image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?q=80&w=800&auto=format&fit=crop", desc: "CNC铝合金阳极氧化工艺，金属手感，键圈客制化必备。", stock: 15, weight: 0.3 },
-            { id: 4, name: "极客定制 个性回车键帽", price: 59.00, image: "https://images.unsplash.com/photo-1541795083-1b161c9021e7?q=80&w=800&auto=format&fit=crop", desc: "树脂立体雕刻，骷髅头造型，手工打磨上色，仅此一颗。", stock: 20, weight: 0.1 },
-            { id: 5, name: "矩阵骇客 侧刻键帽", price: 119.00, image: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?q=80&w=800&auto=format&fit=crop", desc: "黑客帝国同款绿色代码侧刻，PBT材质，耐磨不打油。", stock: 25, weight: 0.2 },
-            { id: 6, name: "红线边缘 金属空格键", price: 79.00, image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop", desc: "铝合金CNC打造，边缘红线倒角，超强质感。", stock: 12, weight: 0.25 },
-            { id: 7, name: "暗物质 磨砂黑键帽", price: 99.00, image: "https://images.unsplash.com/photo-1527814050087-3793815479db?q=80&w=800&auto=format&fit=crop", desc: "全黑磨砂表面，极度低调，触感如丝绸般顺滑。", stock: 40, weight: 0.18 },
-            { id: 8, name: "量子跃迁 悬浮键帽", price: 159.00, image: "https://images.unsplash.com/photo-1603481588273-2f908a9a7a1b?q=80&w=800&auto=format&fit=crop", desc: "特殊高度设计，带来仿佛悬浮在键盘上的奇妙打字体验。", stock: 18, weight: 0.22 }
+            { id: 1, name: "Cyberpunk Keycap Set", price: 19.99, image: "https://images.unsplash.com/photo-1595225476474-87563907a212?q=80&w=800&auto=format&fit=crop", desc: "Full PBT dye-sublimation, red/black clash, OEM profile. Fits mainstream cross stems.", stock: 50, weight: 0.2 },
+            { id: 2, name: "Crimson Eye Translucent", price: 14.99, image: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?q=80&w=800&auto=format&fit=crop", desc: "PC transparent material, side-printed legends, extreme RGB effect amplifier.", stock: 30, weight: 0.15 },
+            { id: 3, name: "Black Core Metal Cap", price: 29.99, image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?q=80&w=800&auto=format&fit=crop", desc: "CNC aluminum anodized, metallic feel, a must-have for custom builds.", stock: 15, weight: 0.3 },
+            { id: 4, name: "Geek Custom Enter Key", price: 9.99, image: "https://images.unsplash.com/photo-1541795083-1b161c9021e7?q=80&w=800&auto=format&fit=crop", desc: "Resin 3D sculpture, skull design, hand-polished and painted. One of a kind.", stock: 20, weight: 0.1 },
+            { id: 5, name: "Matrix Hacker Side-Print", price: 18.99, image: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?q=80&w=800&auto=format&fit=crop", desc: "Matrix green code side-print, PBT material, wear-resistant and non-greasy.", stock: 25, weight: 0.2 },
+            { id: 6, name: "Red Edge Metal Spacebar", price: 12.99, image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop", desc: "Aluminum CNC machined, red edge chamfer, superb texture.", stock: 12, weight: 0.25 },
+            { id: 7, name: "Dark Matter Matte Black", price: 15.99, image: "https://images.unsplash.com/photo-1527814050087-3793815479db?q=80&w=800&auto=format&fit=crop", desc: "All-black matte finish, ultra-low profile, silky smooth touch.", stock: 40, weight: 0.18 },
+            { id: 8, name: "Quantum Leap Floating", price: 24.99, image: "https://images.unsplash.com/photo-1603481588273-2f908a9a7a1b?q=80&w=800&auto=format&fit=crop", desc: "Special height design, giving a surreal floating typing experience.", stock: 18, weight: 0.22 },
+            { id: 9, name: "Glitch Art Escape Key", price: 11.99, image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=800&auto=format&fit=crop", desc: "Glitch art style ESC key, vibrant colors, perfect for cyberpunk setups.", stock: 22, weight: 0.1 },
+            { id: 10, name: "Neon Genesis Custom", price: 34.99, image: "https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?q=80&w=800&auto=format&fit=crop", desc: "Evangelion-inspired colorway, high-quality PBT, includes special novelties.", stock: 10, weight: 0.25 },
+            { id: 11, name: "Carbon Fiber Texture", price: 21.99, image: "https://images.unsplash.com/photo-1595225476474-87563907a212?q=80&w=800&auto=format&fit=crop", desc: "Carbon fiber pattern, ultra-lightweight, racing aesthetic.", stock: 35, weight: 0.15 },
+            { id: 12, name: "Hacker Terminal Arrow Keys", price: 8.99, image: "https://images.unsplash.com/photo-1541140532154-b024d705b90a?q=80&w=800&auto=format&fit=crop", desc: "Terminal style arrow keys, classic green on black, retro geek vibe.", stock: 60, weight: 0.08 }
         ];
 
-        // 升级到 v4，强制刷新用户本地的旧缓存
-        let products = JSON.parse(localStorage.getItem('geek_products_v4')) || defaultProducts;
-        let cart = JSON.parse(localStorage.getItem('geek_cart_v4')) || [];
+        // Using v5 to force clear old caches
+        let products = JSON.parse(localStorage.getItem('geek_products_v5')) || defaultProducts;
+        let cart = JSON.parse(localStorage.getItem('geek_cart_v5')) || [];
         let currentDetailId = null;
 
         function saveData() {
-            localStorage.setItem('geek_products_v4', JSON.stringify(products));
-            localStorage.setItem('geek_cart_v4', JSON.stringify(cart));
+            localStorage.setItem('geek_products_v5', JSON.stringify(products));
+            localStorage.setItem('geek_cart_v5', JSON.stringify(cart));
         }
 
-        // --- 2. 管理员验证 ---
+        // --- 2. Admin Authentication ---
         window.adminLogin = () => {
-            const pwd = prompt("请输入管理员密码 (默认密码: admin)");
+            const pwd = prompt("Enter admin password (Default: admin)");
             if (pwd === 'admin') {
                 document.getElementById('admin-upload-btn').style.display = 'flex';
-                showToast("管理员登录成功，已解锁上传权限");
+                showToast("Admin unlocked");
             } else if (pwd !== null) {
-                showToast("密码错误！");
+                showToast("Incorrect password!");
             }
         };
 
-        // --- 3. 渲染商品与详情 ---
+        // --- 3. Render Products & Details ---
         function renderProducts() {
             const grid = document.getElementById('product-grid');
             grid.innerHTML = '';
@@ -599,7 +603,7 @@
                     <div class="product-info">
                         <div class="product-title" title="${product.name}">${product.name}</div>
                         <div class="product-price">${product.price.toFixed(2)}</div>
-                        <button class="btn btn-primary" onclick="event.stopPropagation(); addToCartDirect(${product.id})">加入购物车</button>
+                        <button class="btn btn-primary" onclick="event.stopPropagation(); addToCartDirect(${product.id})">Add to Cart</button>
                     </div>
                 `;
                 grid.appendChild(card);
@@ -613,7 +617,7 @@
 
             document.getElementById('detail-title').innerText = product.name;
             document.getElementById('detail-img').src = product.image || PLACEHOLDER_IMG;
-            document.getElementById('detail-desc').innerText = product.desc || "暂无详细描述。";
+            document.getElementById('detail-desc').innerText = product.desc || "No description available.";
             document.getElementById('detail-stock').innerText = product.stock;
             document.getElementById('detail-weight').innerText = product.weight;
             document.getElementById('detail-price').innerText = product.price.toFixed(2);
@@ -622,7 +626,7 @@
             document.getElementById('detail-modal').classList.add('active');
         };
 
-        // --- 4. 购物车逻辑 ---
+        // --- 4. Cart Logic ---
         function renderCart() {
             const cartContainer = document.getElementById('cart-items');
             const totalSpan = document.getElementById('cart-total-price');
@@ -644,27 +648,27 @@
                 div.innerHTML = `
                     <div class="cart-item-info">
                         <h4>${item.name}</h4>
-                        <p style="color:var(--text-muted); font-size:0.8rem;">${item.spec || '经典黑红'}</p>
-                        <p>¥${item.price.toFixed(2)}</p>
+                        <p style="color:var(--text-muted); font-size:0.8rem;">${item.spec || 'Classic Black/Red'}</p>
+                        <p>$${item.price.toFixed(2)}</p>
                         <div class="qty-controls">
                             <button class="qty-btn" onclick="updateQty(${index}, -1)">-</button>
                             <span style="font-family:var(--font-mono);">${item.quantity}</span>
                             <button class="qty-btn" onclick="updateQty(${index}, 1)">+</button>
                         </div>
                     </div>
-                    <button class="btn" style="padding: 4px 8px; border-color: var(--accent-red); color: var(--accent-red);" onclick="removeFromCart(${index})">移除</button>
+                    <button class="btn" style="padding: 4px 8px; border-color: var(--accent-red); color: var(--accent-red);" onclick="removeFromCart(${index})">Remove</button>
                 `;
                 cartContainer.appendChild(div);
             });
 
-            // 运费逻辑 (首重 10元/1kg，续重 5元/kg)
+            // Shipping Logic (Base $10 for first 1kg, +$5 per extra kg)
             let shippingFee = 0;
             if (cart.length > 0) {
                 shippingFee = totalWeight <= 1 ? 10 : 10 + Math.ceil(totalWeight - 1) * 5;
             }
 
-            shippingSpan.innerText = `¥${shippingFee.toFixed(2)}`;
-            totalSpan.innerText = `¥${(totalGoods + shippingFee).toFixed(2)}`;
+            shippingSpan.innerText = `$${shippingFee.toFixed(2)}`;
+            totalSpan.innerText = `$${(totalGoods + shippingFee).toFixed(2)}`;
             countSpan.innerText = count;
             
             saveData();
@@ -675,7 +679,7 @@
             const product = products.find(p => p.id === item.id);
             
             if (change > 0 && product && item.quantity >= product.stock) {
-                showToast("库存不足！");
+                showToast("Out of stock!");
                 return;
             }
 
@@ -690,7 +694,7 @@
             const product = products.find(p => p.id === currentDetailId);
             const spec = document.getElementById('detail-spec').value;
             let extraPrice = 0;
-            if (spec.includes("+¥20")) extraPrice = 20;
+            if (spec.includes("+$3")) extraPrice = 3;
 
             addToCartLogic(product, spec, extraPrice);
             closeModal('detail-modal');
@@ -698,12 +702,12 @@
 
         window.addToCartDirect = (id) => {
             const product = products.find(p => p.id === id);
-            addToCartLogic(product, "经典黑红", 0);
+            addToCartLogic(product, "Classic Black/Red", 0);
         };
 
         function addToCartLogic(product, spec, extraPrice) {
             if (product.stock <= 0) {
-                showToast("该商品已售罄！");
+                showToast("Item is sold out!");
                 return;
             }
 
@@ -712,7 +716,7 @@
 
             if (existingItem) {
                 if (existingItem.quantity >= product.stock) {
-                    showToast("库存不足！");
+                    showToast("Out of stock!");
                     return;
                 }
                 existingItem.quantity += 1;
@@ -721,7 +725,7 @@
             }
             
             renderCart();
-            showToast("已添加到购物车！");
+            showToast("Added to cart!");
         }
 
         window.removeFromCart = (index) => {
@@ -735,13 +739,13 @@
 
         window.checkout = () => {
             if (cart.length === 0) {
-                showToast("购物车是空的！");
+                showToast("Your cart is empty!");
                 return;
             }
             for (let item of cart) {
                 const p = products.find(prod => prod.id === item.id);
                 if (!p || p.stock < item.quantity) {
-                    showToast(`[${item.name}] 库存不足，请修改数量`);
+                    showToast(`[${item.name}] Out of stock, please adjust.`);
                     return;
                 }
             }
@@ -764,7 +768,7 @@
             renderCart();
             closeModal('pay-modal');
             toggleCart();
-            showToast("支付成功！订单已生成！");
+            showToast("Payment successful! Order created.");
         };
 
         function openUploadModal() { document.getElementById('upload-modal').classList.add('active'); }
@@ -777,7 +781,7 @@
             const price = parseFloat(document.getElementById('p-price').value);
             const weight = parseFloat(document.getElementById('p-weight').value);
             const stock = parseInt(document.getElementById('p-stock').value);
-            if (isNaN(price) || price <= 0) { showToast("价格必须大于0"); return; }
+            if (isNaN(price) || price <= 0) { showToast("Price must be greater than 0"); return; }
 
             const fileInput = document.getElementById('p-image-file');
             const file = fileInput.files[0];
@@ -798,7 +802,7 @@
                 renderProducts();
                 closeModal('upload-modal');
                 document.getElementById('upload-form').reset();
-                showToast("商品上架成功！");
+                showToast("Product listed successfully!");
             };
 
             if (file) {
@@ -819,6 +823,7 @@
             toastTimeout = setTimeout(() => { toast.classList.remove('show'); }, 2000);
         }
 
+        // Initialize
         renderProducts();
         renderCart();
     </script>
