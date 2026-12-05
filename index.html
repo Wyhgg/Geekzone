@@ -26,6 +26,13 @@
         }
 
         body {
+            /* 新增：赛博朋克暗黑背景图 + 黑色渐变遮罩，确保文字可读 */
+            background-image: 
+                linear-gradient(to bottom, rgba(10, 10, 10, 0.75), rgba(10, 10, 10, 0.95)),
+                url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
             background-color: var(--bg-dark);
             color: var(--text-main);
             line-height: 1.6;
@@ -36,7 +43,8 @@
 
         /* 顶部导航 */
         header {
-            background-color: #000;
+            background-color: rgba(0, 0, 0, 0.85); /* 导航栏半透明 */
+            backdrop-filter: blur(10px); /* 毛玻璃效果 */
             border-bottom: 2px solid var(--accent-red);
             padding: 0 20px;
             position: sticky;
@@ -119,7 +127,8 @@
         }
 
         .product-card {
-            background-color: var(--bg-card);
+            background-color: rgba(20, 20, 20, 0.9); /* 卡片稍微透明，透出一点背景 */
+            backdrop-filter: blur(5px);
             border: 1px solid var(--border-color);
             border-radius: 8px;
             overflow: hidden;
@@ -132,7 +141,7 @@
         .product-card:hover {
             transform: translateY(-5px);
             border-color: var(--accent-red);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5), 0 0 15px rgba(229, 9, 20, 0.2);
         }
 
         .product-img {
@@ -155,6 +164,9 @@
             font-weight: bold;
             margin-bottom: 10px;
             font-family: var(--font-mono);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis; /* 长名字省略 */
         }
 
         .product-price {
@@ -212,7 +224,8 @@
             width: 100%;
             max-width: 400px;
             height: 100vh;
-            background-color: var(--bg-card);
+            background-color: rgba(20, 20, 20, 0.98);
+            backdrop-filter: blur(10px);
             border-left: 2px solid var(--accent-red);
             z-index: 200;
             transition: right 0.3s ease;
@@ -312,6 +325,7 @@
             width: 100%;
             height: 100%;
             background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(3px);
             z-index: 300;
             justify-content: center;
             align-items: center;
@@ -324,7 +338,7 @@
         }
 
         .modal-content {
-            background-color: var(--bg-card);
+            background-color: rgba(20, 20, 20, 0.95);
             border: 1px solid var(--accent-red);
             border-radius: 8px;
             width: 100%;
@@ -536,54 +550,26 @@
         // --- 1. 初始化数据与状态 ---
         const PLACEHOLDER_IMG = "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Crect width='100%25' height='100%25' fill='%23141414'/%3E%3Ctext x='50%25' y='50%25' fill='%23e50914' font-family='monospace' font-size='30' text-anchor='middle' dominant-baseline='middle'%3ENO IMAGE%3C/text%3E%3C/svg%3E";
 
-        // 更新为真实的键盘帽商品及高清网图
+        // 扩充至 8 款键盘帽商品，使用 Unsplash 高质量图片
         const defaultProducts = [
-            { 
-                id: 1, 
-                name: "赛博朋克 机械键盘帽套装", 
-                price: 129.00, 
-                image: "https://images.unsplash.com/photo-1595225476474-87563907a212?q=80&w=800&auto=format&fit=crop", 
-                desc: "全PBT热升华材质，红黑撞色，OEM高度。适配主流十字轴体。", 
-                stock: 50, 
-                weight: 0.2 
-            },
-            { 
-                id: 2, 
-                name: "赤红之瞳 透光键帽", 
-                price: 89.00, 
-                image: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?q=80&w=800&auto=format&fit=crop", 
-                desc: "PC透明材质，侧刻字透，极致RGB灯效放大器。", 
-                stock: 30, 
-                weight: 0.15 
-            },
-            { 
-                id: 3, 
-                name: "黑核 金属定制键帽", 
-                price: 199.00, 
-                image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?q=80&w=800&auto=format&fit=crop", 
-                desc: "CNC铝合金阳极氧化工艺，金属手感，键圈客制化必备。", 
-                stock: 15, 
-                weight: 0.3 
-            },
-            { 
-                id: 4, 
-                name: "极客定制 个性回车键帽", 
-                price: 59.00, 
-                image: "https://images.unsplash.com/photo-1541795083-1b161c9021e7?q=80&w=800&auto=format&fit=crop", 
-                desc: "树脂立体雕刻，骷髅头造型，手工打磨上色，仅此一颗。", 
-                stock: 20, 
-                weight: 0.1 
-            }
+            { id: 1, name: "赛博朋克 机械键盘帽套装", price: 129.00, image: "https://images.unsplash.com/photo-1595225476474-87563907a212?q=80&w=800&auto=format&fit=crop", desc: "全PBT热升华材质，红黑撞色，OEM高度。适配主流十字轴体。", stock: 50, weight: 0.2 },
+            { id: 2, name: "赤红之瞳 透光键帽", price: 89.00, image: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?q=80&w=800&auto=format&fit=crop", desc: "PC透明材质，侧刻字透，极致RGB灯效放大器。", stock: 30, weight: 0.15 },
+            { id: 3, name: "黑核 金属定制键帽", price: 199.00, image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?q=80&w=800&auto=format&fit=crop", desc: "CNC铝合金阳极氧化工艺，金属手感，键圈客制化必备。", stock: 15, weight: 0.3 },
+            { id: 4, name: "极客定制 个性回车键帽", price: 59.00, image: "https://images.unsplash.com/photo-1541795083-1b161c9021e7?q=80&w=800&auto=format&fit=crop", desc: "树脂立体雕刻，骷髅头造型，手工打磨上色，仅此一颗。", stock: 20, weight: 0.1 },
+            { id: 5, name: "矩阵骇客 侧刻键帽", price: 119.00, image: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?q=80&w=800&auto=format&fit=crop", desc: "黑客帝国同款绿色代码侧刻，PBT材质，耐磨不打油。", stock: 25, weight: 0.2 },
+            { id: 6, name: "红线边缘 金属空格键", price: 79.00, image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop", desc: "铝合金CNC打造，边缘红线倒角，超强质感。", stock: 12, weight: 0.25 },
+            { id: 7, name: "暗物质 磨砂黑键帽", price: 99.00, image: "https://images.unsplash.com/photo-1527814050087-3793815479db?q=80&w=800&auto=format&fit=crop", desc: "全黑磨砂表面，极度低调，触感如丝绸般顺滑。", stock: 40, weight: 0.18 },
+            { id: 8, name: "量子跃迁 悬浮键帽", price: 159.00, image: "https://images.unsplash.com/photo-1603481588273-2f908a9a7a1b?q=80&w=800&auto=format&fit=crop", desc: "特殊高度设计，带来仿佛悬浮在键盘上的奇妙打字体验。", stock: 18, weight: 0.22 }
         ];
 
-        // 升级到 v3，强制刷新用户本地的旧缓存
-        let products = JSON.parse(localStorage.getItem('geek_products_v3')) || defaultProducts;
-        let cart = JSON.parse(localStorage.getItem('geek_cart_v3')) || [];
+        // 升级到 v4，强制刷新用户本地的旧缓存
+        let products = JSON.parse(localStorage.getItem('geek_products_v4')) || defaultProducts;
+        let cart = JSON.parse(localStorage.getItem('geek_cart_v4')) || [];
         let currentDetailId = null;
 
         function saveData() {
-            localStorage.setItem('geek_products_v3', JSON.stringify(products));
-            localStorage.setItem('geek_cart_v3', JSON.stringify(cart));
+            localStorage.setItem('geek_products_v4', JSON.stringify(products));
+            localStorage.setItem('geek_cart_v4', JSON.stringify(cart));
         }
 
         // --- 2. 管理员验证 ---
@@ -611,7 +597,7 @@
                 card.innerHTML = `
                     <img src="${product.image}" alt="${product.name}" class="product-img" onerror="this.src='${PLACEHOLDER_IMG}'">
                     <div class="product-info">
-                        <div class="product-title">${product.name}</div>
+                        <div class="product-title" title="${product.name}">${product.name}</div>
                         <div class="product-price">${product.price.toFixed(2)}</div>
                         <button class="btn btn-primary" onclick="event.stopPropagation(); addToCartDirect(${product.id})">加入购物车</button>
                     </div>
@@ -631,7 +617,6 @@
             document.getElementById('detail-stock').innerText = product.stock;
             document.getElementById('detail-weight').innerText = product.weight;
             document.getElementById('detail-price').innerText = product.price.toFixed(2);
-            // 重置规格选项
             document.getElementById('detail-spec').selectedIndex = 0;
 
             document.getElementById('detail-modal').classList.add('active');
